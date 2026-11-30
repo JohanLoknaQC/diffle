@@ -1,6 +1,7 @@
 //! The forge a run's repositories live on, behind `Forge`, and what diffle does with it whichever
 //! forge it is: name a pull request, discover a comparison's, link lines, export threads as a draft
 //! review. Which forge a run talks to is decided where the run starts (`cli::repository`).
+pub mod connect;
 pub mod metadata;
 pub mod permalink;
 pub mod pulls;
@@ -12,7 +13,7 @@ use futures::future::BoxFuture;
 use serde::Serialize;
 
 use crate::error::ForgeError;
-use crate::protocol::{GithubPullRequestState, Side};
+use crate::protocol::{ForgePullRequestState, Side};
 
 /// A pull request as the forge reports it. Repositories are paths on the forge, such as `owner/repo`.
 #[derive(Clone, Debug)]
@@ -21,7 +22,7 @@ pub struct PullRequest {
     pub number: i64,
     pub url: String,
     pub title: String,
-    pub state: GithubPullRequestState,
+    pub state: ForgePullRequestState,
     pub is_draft: bool,
     pub base_ref_oid: String,
     pub base_ref_name: String,
